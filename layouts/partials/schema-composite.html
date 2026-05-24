@@ -1,0 +1,107 @@
+{{/* 
+  SCHEMA COMPOSITE : Article + Recipe + FAQ + LocalBusiness
+  Optimisé pour le SEO local et la conformité YMYL.
+*/}}
+
+{{/* 1. Base Article (E-E-A-T) */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ .Title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "image": {{ .Params.featured_image | absURL | jsonify }},
+  "datePublished": {{ .Date.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": "Expert Mixologue Massilia",
+    "jobTitle": "Nutritionniste & Mixologue Botanique"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Massilia Smoothies",
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ (absURL "images/logo.png") | jsonify }}
+    }
+  }
+}
+</script>
+
+{{/* 2. Schema Recipe (si défini dans les params) */}}
+{{ if .Params.recipe }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": {{ .Title | jsonify }},
+  "image": {{ .Params.featured_image | absURL | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "recipeIngredient": {{ .Params.recipe.ingredients | jsonify }},
+  "recipeInstructions": [
+    {{ range $index, $step := .Params.recipe.steps }}
+    {
+      "@type": "HowToStep",
+      "text": {{ $step | jsonify }}
+    }{{ if lt $index (sub (len $.Params.recipe.steps) 1) }},{{ end }}
+    {{ end }}
+  ],
+  "prepTime": "PT5M",
+  "totalTime": "PT10M",
+  "recipeYield": "2 portions"
+}
+</script>
+{{ end }}
+
+{{/* 3. Schema FAQ (si défini dans les params) */}}
+{{ if .Params.faq }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{ range $index, $item := .Params.faq }}
+    {
+      "@type": "Question",
+      "name": {{ $item.question | jsonify }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ $item.answer | jsonify }}
+      }
+    }{{ if lt $index (sub (len $.Params.faq) 1) }},{{ end }}
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}
+
+{{/* 4. Schema LocalBusiness (Marseille focus - Désambiguïsation Noailles/Capucins) */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Massilia Smoothies",
+  "image": {{ (absURL "images/shop-marseille.webp") | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "5 rue du Marché des Capucins",
+    "addressLocality": "Marseille",
+    "postalCode": "13001",
+    "addressRegion": "Provence-Alpes-Côte d'Azur",
+    "addressCountry": "FR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.2965,
+    "longitude": 5.3800
+  },
+  "url": {{ .Site.BaseURL | jsonify }},
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Marché+de+Noailles+Marseille",
+  "location": {
+    "@type": "Place",
+    "name": "Marché de Noailles (Place des Capucins)",
+    "alternateName": ["Marché des Capucins", "Marché de Noailles", "Capucins de Noailles"],
+    "description": "Marché alimentaire quotidien du quartier Noailles à Marseille. Historiquement situé sur la Place des Capucins. À ne pas confondre avec le Marché des Capucins de Bordeaux."
+  }
+}
+</script>

@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="container" style="margin-top: 4rem;">
+    <article>
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+    </article>
+
+    <h2 style="text-align: center; margin-top: 4rem;">Explorer nos thématiques</h2>
+    
+    <div class="card-grid">
+        {{ range .Pages }}
+        <article class="card">
+            {{ with .Params.featured_image }}
+            <img src="{{ . }}" alt="{{ $.Title }}" class="card-image">
+            {{ end }}
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Description | default .Summary }}</p>
+            <a href="{{ .Permalink }}" class="card-link">Lire la suite</a>
+        </article>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

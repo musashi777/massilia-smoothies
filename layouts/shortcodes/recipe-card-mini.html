@@ -1,0 +1,10 @@
+<div class="recipe-card-mini">
+  <div class="icon">🍹</div>
+  <div>
+    <h4>{{ .Get "title" }}</h4>
+    <div class="desc">{{ .Inner | markdownify }}</div>
+    {{ if .Get "link" }}
+      <a href="{{ .Get "link" }}">Voir la recette complète →</a>
+    {{ end }}
+  </div>
+</div>

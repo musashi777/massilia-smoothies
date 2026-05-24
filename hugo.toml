@@ -1,0 +1,13 @@
+baseURL = 'https://massilia-smoothies.com/'
+locale = 'fr-fr'
+title = 'Massilia Smoothies | Élixirs Botaniques & Mixologie Méditerranéenne'
+
+[params]
+  description = 'L’excellence botanique méditerranéenne : élixirs adaptogènes, biodisponibilité et art de vivre marseillais.'
+  location = 'Marseille, France'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+

@@ -1,0 +1,12 @@
+{{- $src := .Get "src" }}
+{{- $alt := .Get "alt" | default "" }}
+{{- $title := .Get "title" }}
+{{- $subtitle := .Get "subtitle" }}
+
+<section class="hero-herbier" style="background-image: url('{{ $src }}');" aria-label="{{ $alt }}" fetchpriority="high">
+  <img src="{{ $src }}" alt="{{ $alt }}" style="display:none;" fetchpriority="high">
+  <div class="hero-content">
+    <h1>{{ $title }}</h1>
+    {{ if $subtitle }}<p class="subtitle">{{ $subtitle }}</p>{{ end }}
+  </div>
+</section>

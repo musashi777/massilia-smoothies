@@ -1,0 +1,16 @@
+{{ $icon := .Get "icon" | default "🌿" }}
+{{ $title := .Get "title" }}
+{{ $ingredients := .Get "ingredients" }}
+{{ $link := .Get "link" }}
+
+<article class="ritual-card">
+  <div class="icon-box">{{ $icon }}</div>
+  <div class="content">
+    <h3>{{ $title }}</h3>
+    <div class="ingredients">{{ $ingredients }}</div>
+    <div>{{ .Inner | markdownify }}</div>
+    {{ if $link }}
+      <a href="{{ $link }}" class="cta-link">Découvrir le rituel →</a>
+    {{ end }}
+  </div>
+</article>

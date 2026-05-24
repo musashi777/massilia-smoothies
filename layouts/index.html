@@ -1,0 +1,56 @@
+{{ define "main" }}
+<header class="hero">
+    <h1>Massilia Smoothies</h1>
+    <p>L'excellence de la nutrition liquide entre mer et garrigue.</p>
+</header>
+
+<div class="container">
+    <h2 style="text-align: center; margin-bottom: 3rem;">Nos Silos d'Expertise</h2>
+    
+    <div class="ritual-grid">
+        <article class="ritual-card">
+            <div class="icon-box">🔬</div>
+            <div class="content">
+                <h3>Santé & Détox</h3>
+                <div class="ingredients">Science • Métabolisme • Fibres</div>
+                <p>Le socle scientifique de notre approche. Comprenez comment soutenir naturellement votre métabolisme.</p>
+                <a href="/sante-detox/" class="cta-link">Découvrir le silo →</a>
+            </div>
+        </article>
+
+        <article class="ritual-card">
+            <div class="icon-box">🌿</div>
+            <div class="content">
+                <h3>Herbier Botanique</h3>
+                <div class="ingredients">Plantes • Provence • Racines</div>
+                <p>L'encyclopédie de nos ingrédients phares, de la garrigue marseillaise aux épices de Noailles.</p>
+                <a href="/herbier-botanique/" class="cta-link">Découvrir le silo →</a>
+            </div>
+        </article>
+
+        <article class="ritual-card">
+            <div class="icon-box">🧘</div>
+            <div class="content">
+                <h3>Rituels Bien-être</h3>
+                <div class="ingredients">Énergie • Sommeil • Immunité</div>
+                <p>Des parcours thématiques pour intégrer la vitalité botanique dans votre routine quotidienne.</p>
+                <a href="/rituels-bienetre/" class="cta-link">Découvrir le silo →</a>
+            </div>
+        </article>
+
+        <article class="ritual-card">
+            <div class="icon-box">🍸</div>
+            <div class="content">
+                <h3>Mixologie & Mocktails</h3>
+                <div class="ingredients">Plaisir • Arômes • Sans Alcool</div>
+                <p>L'art de l'assemblage sophistiqué pour des boissons d'exception à Marseille.</p>
+                <a href="/mixologie/" class="cta-link">Découvrir le silo →</a>
+            </div>
+        </article>
+    </div>
+
+    <article style="margin-top: 4rem;">
+        {{ .Content }}
+    </article>
+</div>
+{{ end }}

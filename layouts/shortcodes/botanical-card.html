@@ -1,0 +1,8 @@
+<div class="botanical-card">
+  <dl>
+    {{ range $key, $value := .Params }}
+      <dt>{{ replace $key "_" " " }}</dt>
+      <dd>{{ $value | markdownify }}</dd>
+    {{ end }}
+  </dl>
+</div>

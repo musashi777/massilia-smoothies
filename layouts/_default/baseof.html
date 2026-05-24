@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    {{ $style := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $style.Permalink }}" integrity="{{ $style.Data.Integrity }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="silo-{{ .Section | default "home" }}">
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="/" class="logo">Massilia Smoothies</a>
+            <div style="display: flex; gap: 2.5rem; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;">
+                <a href="/sante-detox/">Santé</a>
+                <a href="/herbier-botanique/">Herbier</a>
+                <a href="/rituels-bienetre/">Rituels</a>
+                <a href="/mixologie/">Mixologie</a>
+            </div>
+        </div>
+    </nav>
+
+    {{ if not .IsHome }}
+        {{ partial "breadcrumbs.html" . }}
+    {{ end }}
+
+    {{ block "main" . }}{{ end }}
+
+    <footer>
+        <div class="container">
+            <strong>Massilia Smoothies</strong>
+            <p style="margin-bottom: 2rem;">L'excellence de la nutrition liquide, inspirée par la Méditerranée.</p>
+            <p style="font-size: 0.75rem; letter-spacing: 0.1em; opacity: 0.5;">© 2026 — MARSEILLE, FRANCE</p>
+        </div>
+    </footer>
+</body>
+</html>
